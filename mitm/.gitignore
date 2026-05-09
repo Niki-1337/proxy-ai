@@ -1,0 +1,13 @@
+/target
+/dist
+.DS_Store
+.env
+.env.*
+!.env.example
+/.mitm
+/.secrets
+/models
+*.log
+*.pid
+*.key
+license.key

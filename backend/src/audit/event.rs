@@ -1,0 +1,27 @@
+use crate::{policy::engine::PolicyOutcome, scanner::Finding};
+
+pub struct AuditEventInput<'a> {
+    pub client_type: &'a str,
+    pub provider: &'a str,
+    pub model: Option<&'a str>,
+    pub user_identifier: Option<&'a str>,
+    pub project_path: Option<&'a str>,
+    pub actor_id: Option<&'a str>,
+    pub actor_email: Option<&'a str>,
+    pub actor_groups: Vec<String>,
+    pub app: Option<&'a str>,
+    pub source: Option<&'a str>,
+    pub source_host: Option<&'a str>,
+    pub service_account_id: Option<&'a str>,
+    pub identity_source: Option<&'a str>,
+    pub policy: &'a PolicyOutcome,
+    pub risk_score: i32,
+    pub findings: &'a [Finding],
+    pub sanitized_preview: Option<String>,
+    pub raw_request_preview: Option<String>,
+    pub outbound_validation_status: Option<&'a str>,
+    pub outbound_validation_warnings: Option<i32>,
+    pub mutation_score: Option<serde_json::Value>,
+    pub mutation_warnings: Option<i32>,
+    pub store_sensitive_values: bool,
+}

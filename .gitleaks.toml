@@ -1,0 +1,26 @@
+title = "AI Gateway Community secret scanning policy"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Synthetic detector fixtures used to test sanitizer and scanner behavior"
+paths = [
+  '''backend/target/.*''',
+  '''mitm/target/.*''',
+  '''admin/node_modules/.*''',
+  '''admin/dist/.*''',
+  '''backend/\.env\.example''',
+  '''mitm/\.env\.example''',
+  '''backend/config/profiles/local-demo\.env''',
+  '''mitm/config/profiles/local-demo\.env''',
+  '''backend/src/scanner/engine\.rs''',
+  '''backend/src/scanner/(policy_graph|secrets)\.rs''',
+  '''backend/src/sanitization/(code_shape|reversible_map|sanitizer)\.rs''',
+  '''backend/docs/demo-scenarios\.md''',
+  '''backend/quality/golden-corpus/seed-cases\.jsonl''',
+  '''mitm/src/scanner/engine\.rs''',
+  '''mitm/src/scanner/(policy_graph|secrets)\.rs''',
+  '''mitm/src/bin/mitm_proxy\.rs''',
+  '''mitm/src/sanitization/(code_shape|reversible_map|sanitizer)\.rs''',
+]

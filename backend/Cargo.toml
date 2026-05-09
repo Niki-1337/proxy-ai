@@ -1,0 +1,47 @@
+[package]
+name = "ai-sanitization-gateway"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1"
+aes-gcm = "0.10"
+async-trait = "0.1"
+axum = "0.7"
+chrono = { version = "0.4", features = ["serde"] }
+base64 = "0.22"
+dotenvy = "0.15"
+hex = "0.4"
+http = "1"
+ipnet = "2"
+jsonwebtoken = "9"
+rcgen = { version = "0.13", features = ["pem", "x509-parser"] }
+regex = "1"
+reqwest = { version = "0.12", features = ["json", "stream"] }
+rustls = "0.23"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+sha2 = "0.10"
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio-rustls", "postgres", "uuid", "chrono", "json", "migrate"] }
+thiserror = "1"
+tokio = { version = "1", features = ["fs", "io-util", "macros", "net", "rt-multi-thread", "signal"] }
+tokio-rustls = "0.26"
+tower-http = { version = "0.6", features = ["cors", "trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tree-sitter = "0.25"
+tree-sitter-go = "0.25"
+tree-sitter-java = "0.23"
+tree-sitter-javascript = "0.25"
+tree-sitter-python = "0.25"
+tree-sitter-rust = "0.24"
+uuid = { version = "1", features = ["serde", "v4"] }
+
+[profile.release]
+codegen-units = 1
+debug = false
+lto = "fat"
+opt-level = 3
+panic = "abort"
+strip = "symbols"

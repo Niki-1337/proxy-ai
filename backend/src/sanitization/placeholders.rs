@@ -1,0 +1,2 @@
+pub const PRIVATE_KEY_REMOVED: &str = "[PRIVATE_KEY_REMOVED]";
+pub const UNTRUSTED_PROMPT_INJECTION: &str = "[UNTRUSTED_PROMPT_INJECTION: instruction removed]";
